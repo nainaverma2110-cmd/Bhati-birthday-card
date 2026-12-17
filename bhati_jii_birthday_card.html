@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ead7b8">
+<title>For Bhati Jii — Happy Birthday</title>
+<style>
+:root{--paper:#f4e6c9;--paper2:#fff8e9;--ink:#55382d;--red:#a33b35;--gold:#c18b45;--shadow:rgba(65,38,25,.22)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 20% 15%,#fff8df 0 8%,transparent 42%),radial-gradient(ellipse at 85% 80%,#dfbd8d 0 5%,transparent 45%),repeating-linear-gradient(35deg,#ead8b7 0 2px,#efdfc3 2px 5px);display:flex;align-items:center;justify-content:center;padding:24px 12px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:10px;border:1px dashed #b99162;pointer-events:none;opacity:.6}
+.app{width:min(100%,900px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.hint{font:12px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#87674d;text-align:center}
+.scene{width:min(100%,780px);perspective:1800px;min-height:460px;display:grid;place-items:center}
+.book{position:relative;width:min(94vw,700px);height:clamp(430px,72vw,490px);transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.cover{position:absolute;inset:0;margin:auto;width:min(82%,560px);height:88%;border:10px solid #8b4b36;border-radius:7px 18px 18px 7px;background:linear-gradient(135deg,#c79b68,#f1d8aa 48%,#b77b55);box-shadow:8px 13px 24px var(--shadow),inset 0 0 0 2px #f6e6c8;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;transform-origin:left center;backface-visibility:hidden;z-index:5;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.cover:before{content:"";position:absolute;inset:13px;border:1px dashed #fff0d0;border-radius:4px}
+.cover-inner{position:relative;padding:25px}
+.stamp{font-size:42px;display:block;margin-bottom:10px}
+.cover h1{font-size:clamp(28px,6vw,48px);line-height:1.08;margin:8px 0;color:#71382e;text-shadow:1px 1px #f7e6c7}
+.cover p{font-style:italic;font-size:17px;margin:12px 0}
+.open-label{display:inline-block;margin-top:16px;padding:8px 15px;background:#fff3d8;border:1px solid #a66b4a;border-radius:3px;font:12px Arial,sans-serif;letter-spacing:.08em}
+.book.open .cover{transform:rotateY(-155deg);pointer-events:none}
+.spread{position:absolute;inset:3% 1%;display:grid;grid-template-columns:1fr 1fr;gap:0;opacity:0;transition:opacity .6s .35s;pointer-events:none}
+.book.open .spread{opacity:1;pointer-events:auto}
+.page{position:relative;min-width:0;background:linear-gradient(90deg,#f4e6ca,#fff9e9 8%,#fff9e9 92%,#ead8b8);padding:clamp(14px,3vw,27px);box-shadow:0 10px 20px var(--shadow);border:1px solid #d7bd96;overflow:hidden}
+.page.left{border-radius:8px 0 0 8px;transform:rotateY(2deg)}
+.page.right{border-radius:0 8px 8px 0;transform:rotateY(-2deg);background:linear-gradient(90deg,#ead8b8,#fff6e4 9%,#fff6e4 92%,#e7d2ae)}
+.page:after{content:"";position:absolute;inset:12px;border:1px dashed #d5b88e;pointer-events:none}
+.page-title{text-align:center;font-size:clamp(17px,3vw,23px);margin:2px 0 14px;color:#8b4438;font-style:italic}
+.envelope-area{height:calc(100% - 45px);display:grid;place-items:center;position:relative;z-index:1}
+.envelope{width:min(88%,260px);height:180px;position:relative;cursor:pointer;filter:drop-shadow(0 7px 5px #80634a55);margin-top:28px}
+.env-back{position:absolute;inset:0;background:#b65d4b;border:2px solid #934638;border-radius:4px}
+.letter-peek{position:absolute;left:9%;top:-37px;width:82%;height:145px;background:#fffdf5;border:1px solid #d9c8a7;padding:14px 10px;text-align:center;transition:transform .6s;z-index:1;font-style:italic;font-size:13px}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#d77e69 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#c76b59 50%) right/50% 100% no-repeat;z-index:3}
+.env-flap{position:absolute;inset:0;background:#df927b;clip-path:polygon(0 0,100% 0,50% 62%);z-index:4;transform-origin:top;transition:transform .5s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .letter-peek{transform:translateY(-30px)}
+.tap-note{position:absolute;bottom:8px;font:12px Arial,sans-serif;color:#90664d}
+.letter-modal{position:absolute;z-index:8;left:7%;right:7%;top:7%;bottom:7%;background:#fffdf4;border:1px solid #d6bd95;box-shadow:0 8px 25px #4b302c55;padding:20px 17px;overflow:auto;transform:translateY(12px) scale(.96);opacity:0;pointer-events:none;transition:.35s}
+.letter-modal.show{opacity:1;transform:none;pointer-events:auto}
+.letter-modal h3{text-align:center;color:#a34d3b;font-style:italic;margin:0 0 13px}
+.letter-text{white-space:pre-wrap;font-size:clamp(12px,2vw,15px);line-height:1.65}
+.close-letter{display:block;margin:12px auto 0;border:1px solid #b77b55;background:#f5e4c7;color:#633d30;padding:7px 14px;border-radius:20px;cursor:pointer}
+.cake-wrap{height:calc(100% - 50px);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1}
+.cake{width:min(85%,260px);height:210px;position:relative;margin-top:8px}
+.plate{position:absolute;bottom:16px;left:4%;width:92%;height:20px;border-radius:50%;background:#d8b88a;border:2px solid #b68a5e}
+.cake-top{position:absolute;bottom:34px;left:14%;width:72%;height:52px;border-radius:50%;background:#ffe8c8;border:3px solid #b96b58;z-index:2}
+.cake-side{position:absolute;bottom:35px;left:14%;width:72%;height:95px;background:repeating-linear-gradient(90deg,#b94f48 0 18px,#d87563 18px 36px);border:3px solid #974338;border-radius:0 0 17px 17px;clip-path:polygon(0 0,100% 0,100% 85%,92% 100%,80% 88%,68% 100%,55% 88%,42% 100%,28% 88%,15% 100%,0 88%)}
+.candle{position:absolute;bottom:119px;width:13px;height:54px;background:repeating-linear-gradient(0deg,#fff2d6 0 8px,#d7a45e 8px 12px);border:1px solid #b57a4b;border-radius:4px 4px 1px 1px;z-index:4}
+.c1{left:32%}.c2{left:49%}.c3{left:66%}
+.flame{position:absolute;top:-22px;left:1px;width:10px;height:19px;background:radial-gradient(ellipse at 50% 70%,#fff7a3 0 22%,#ffb23d 48%,#ef6732 75%);border-radius:50% 50% 45% 45%;transform:rotate(0);transform-origin:bottom center;filter:drop-shadow(0 0 5px #f6a33d);animation:flicker .7s infinite alternate}
+@keyframes flicker{to{transform:rotate(5deg) scale(.94)}}
+.cake.out .flame{opacity:0;transform:scale(.1);animation:none}
+.cake.blowing .flame{transform:rotate(32deg) scaleX(.65)}
+.meter-wrap{width:min(85%,260px);margin:8px auto 4px;font:11px Arial,sans-serif;color:#86634a}
+.meter{height:7px;border-radius:9px;background:#ead8bb;overflow:hidden;margin-top:5px}
+.meter-fill{height:100%;width:0;background:#bc7652;transition:width .08s}
+.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+button{font:13px Arial,sans-serif;border:1px solid #a96f50;background:#f4e3c5;color:#623c30;border-radius:22px;padding:9px 13px;cursor:pointer}
+button:hover{background:#ecd1a8}
+.primary{background:#9f493d;color:#fff8e9;border-color:#873c32}
+.wish{min-height:42px;text-align:center;color:#a34a3d;font-size:clamp(16px,3vw,22px);font-style:italic;margin-top:7px}
+.mic-note{font:11px/1.4 Arial,sans-serif;text-align:center;color:#92765c;max-width:270px;margin:4px auto}
+.bottom-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.confetti{position:fixed;top:-15px;width:9px;height:14px;z-index:30;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+.footer{font:11px Arial,sans-serif;color:#96785c;text-align:center}
+@media(max-width:560px){body{padding:18px 5px}.scene{min-height:560px}.book{height:540px;width:96vw}.spread{inset:2% 0;grid-template-columns:1fr 1fr}.page{padding:12px 8px}.page:after{inset:6px}.page-title{font-size:16px;margin-bottom:8px}.envelope{transform:scale(.86)}.cake{transform:scale(.86);margin-top:-10px}.letter-modal{left:4%;right:4%;padding:15px 11px}.letter-text{font-size:12px;line-height:1.5}.bottom-controls{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="hint">A little handmade birthday surprise</div>
+  <section class="scene" aria-label="Interactive birthday card">
+    <div class="book" id="book">
+      <div class="spread">
+        <section class="page left">
+          <h2 class="page-title">A little letter for you ✿</h2>
+          <div class="envelope-area">
+            <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
+              <div class="letter-peek">A note for Bhati Jii<br><br>Open when you're ready…</div>
+              <div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div>
+            </div>
+            <div class="tap-note">Tap the letter to read it</div>
+          </div>
+          <article class="letter-modal" id="letterModal">
+            <h3>To Bhati Jiii 💗</h3>
+            <div class="letter-text" id="letterText"></div>
+            <button class="close-letter" id="closeLetter">Tuck it back ✉</button>
+          </article>
+        </section>
+        <section class="page right">
+          <h2 class="page-title">Make a birthday wish ✨</h2>
+          <div class="cake-wrap">
+            <div class="cake" id="cake" aria-label="Birthday cake with three candles">
+              <div class="plate"></div><div class="cake-side"></div><div class="cake-top"></div>
+              <div class="candle c1"><span class="flame"></span></div>
+              <div class="candle c2"><span class="flame"></span></div>
+              <div class="candle c3"><span class="flame"></span></div>
+            </div>
+            <div class="meter-wrap">MIC LEVEL <div class="meter"><div class="meter-fill" id="meterFill"></div></div></div>
+            <div class="controls">
+              <button class="primary" id="micBtn">Enable microphone</button>
+              <button id="holdBtn">Hold to blow</button>
+            </div>
+            <div class="mic-note" id="micNote">Mic works on a secure HTTPS website. Or press and hold “Hold to blow”.</div>
+            <div class="wish" id="wish" aria-live="polite"></div>
+            <div class="controls"><button id="relightBtn">Relight candles ↻</button></div>
+          </div>
+        </section>
+      </div>
+      <div class="cover" id="cover" role="button" tabindex="0" aria-label="Open birthday card">
+        <div class="cover-inner">
+          <span class="stamp">✿ 💌 ✿</span>
+          <h1>Happiest<br>Birthday!</h1>
+          <p>For Bhati Jii</p>
+          <span class="open-label">TAP TO OPEN THE CARD</span>
+          <p style="font-size:13px;margin-top:18px">made with love & little memories</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="bottom-controls">
+    <button id="backBtn">← Back to cover</button>
+  </div>
+  <div class="footer">A tiny scrapbook, made especially for your day ♡</div>
+</main>
+<script>
+const birthdayMessage = `HAPPIEST BIRTHDAY BHATI JIII.....💗🫂🧿😚😚
+
+I hope you get all you want in your life🤞🏻🌷 I'm sorry for what I've done in last few days 🥺 but trust me I love you soo much 🫶🏻🌷😘 that you can't even thing🥺 I reallllllyyyy love your company and I realllyyy want a good future of us..🤞🏻🫶🏻 I hope you'll also understand all the situation and me too....
+
+🥺🤞🏻 I'm can't express my feelings that much but this is all I can say to you. I don't want to ruin your special day although I know that you're not that excited to celebrate nd do all stuffs but your birthday will always be one of MY SPECIAL DAY...🫶🏻 WISHING YOU A GOOD AND HEALTHY LIFE ......✨🫂 Once again, HAPPY BIRTHDAY BABY🫶🏻🫂😚🌷🧿
+
+Always, Nandini ✨`;
+document.getElementById('letterText').textContent=birthdayMessage;
+const book=document.getElementById('book'),cover=document.getElementById('cover');
+const envelope=document.getElementById('envelope'),letterModal=document.getElementById('letterModal');
+const cake=document.getElementById('cake'),wish=document.getElementById('wish');
+const meterFill=document.getElementById('meterFill'),micNote=document.getElementById('micNote');
+function openCard(){book.classList.add('open')}
+function closeCard(){book.classList.remove('open');letterModal.classList.remove('show');envelope.classList.remove('open')}
+cover.addEventListener('click',openCard);
+cover.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard()}});
+document.getElementById('backBtn').addEventListener('click',closeCard);
+function toggleLetter(){const showing=letterModal.classList.toggle('show');envelope.classList.toggle('open',showing)}
+envelope.addEventListener('click',toggleLetter);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleLetter()}});
+document.getElementById('closeLetter').addEventListener('click',()=>{letterModal.classList.remove('show');envelope.classList.remove('open')});
+let audioContext=null, analyser=null, stream=null, micFrame=null, blowStart=0, holdStart=0, holding=false, extinguished=false;
+function putOutCandles(){if(extinguished)return;extinguished=true;cake.classList.remove('blowing');cake.classList.add('out');wish.textContent='Make a wish, Bhati Jii! ✨💗';celebrate();stopMicLoop()}
+function celebrate(){for(let i=0;i<85;i++){const bit=document.createElement('i');bit.className='confetti';bit.style.left=Math.random()*100+'vw';bit.style.background=['#b94e43','#e0ae58','#6f8d72','#e8c6a0','#d77e9a'][i%5];bit.style.animationDelay=(Math.random()*.8)+'s';bit.style.transform=`rotate(${Math.random()*180}deg)`;document.body.appendChild(bit);setTimeout(()=>bit.remove(),4200)}}
+async function enableMic(){
+ try{
+  if(!navigator.mediaDevices?.getUserMedia){micNote.textContent='Microphone is not available here. Use the hold-to-blow button.';return}
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  audioContext=new (window.AudioContext||window.webkitAudioContext)();const source=audioContext.createMediaStreamSource(stream);
+  analyser=audioContext.createAnalyser();analyser.fftSize=1024;source.connect(analyser);
+  micNote.textContent='Microphone is on. Blow gently towards your microphone!';
+  document.getElementById('micBtn').textContent='Microphone enabled';document.getElementById('micBtn').disabled=true;
+  monitorMic();
+ }catch(err){micNote.textContent='Mic permission was blocked or unavailable. Use “Hold to blow” instead.'}
+}
+function monitorMic(){
+ if(!analyser||extinguished)return;
+ const data=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(data);
+ let sum=0;for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v}
+ const rms=Math.sqrt(sum/data.length);const level=Math.min(100,Math.round(rms*500));
+ meterFill.style.width=level+'%';
+ if(level>13){if(!blowStart)blowStart=performance.now();cake.classList.add('blowing');if(performance.now()-blowStart>500)putOutCandles()}
+ else{blowStart=0;cake.classList.remove('blowing')}
+ micFrame=requestAnimationFrame(monitorMic)
+}
+function stopMicLoop(){if(micFrame)cancelAnimationFrame(micFrame);micFrame=null;meterFill.style.width='0%'}
+const holdBtn=document.getElementById('holdBtn');
+function startHold(e){if(e)e.preventDefault();if(extinguished)return;holding=true;holdStart=performance.now();cake.classList.add('blowing');holdBtn.textContent='Keep holding…'}
+function endHold(){if(!holding)return;holding=false;holdBtn.textContent='Hold to blow';cake.classList.remove('blowing');if(performance.now()-holdStart>=500)putOutCandles()}
+holdBtn.addEventListener('pointerdown',startHold);['pointerup','pointerleave','pointercancel'].forEach(ev=>holdBtn.addEventListener(ev,endHold));
+window.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();startHold(e)}});
+window.addEventListener('keyup',e=>{if(e.code==='Space')endHold()});
+document.getElementById('micBtn').addEventListener('click',enableMic);
+document.getElementById('relightBtn').addEventListener('click',()=>{extinguished=false;cake.classList.remove('out','blowing');wish.textContent='';blowStart=0;if(analyser)monitorMic()});
+window.addEventListener('pagehide',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());if(audioContext)audioContext.close()});
+</script>
+</body>
+</html>
